@@ -1,0 +1,57 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 12mm 15mm 12mm;
+  }
+
+  /* Reset colours to black-on-white */
+  :root {
+    --color-bg: #fff;
+    --color-surface: #fff;
+    --color-text: #000;
+    --color-text-secondary: #000;
+    --color-border: #000;
+  }
+
+  /* Hide non-print elements */
+  header,
+  .tabs,
+  .browser-filters,
+  #why,
+  #how,
+  #examples {
+    display: none !important;
+  }
+
+  /* Show Apply tab regardless of active state */
+  #apply[hidden],
+  #apply {
+    display: block !important;
+  }
+
+  /* Page-break strategy */
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  .checklist-section {
+    break-inside: avoid;
+  }
+
+  li {
+    break-inside: avoid;
+  }
+
+  /* Badge reset */
+  .badge {
+    background: #fff !important;
+    color: #000 !important;
+    border: 1pt solid #000 !important;
+  }
+
+  /* Footer */
+  footer {
+    display: block;
+  }
+}

@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Up-Side-Down: Upstream/Downstream Doc Cross-Check</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <header>
+    <h1>Upstream/Downstream Doc Cross-Check</h1>
+    <p class="tagline">A methodology for auditing documentation alignment between open-source and enterprise products &mdash; <a href="flow.html">Architecture walkthrough &nearr;</a></p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Site sections">
+    <button type="button" role="tab" id="tab-why" aria-controls="why" aria-selected="true">Why</button>
+    <button type="button" role="tab" id="tab-how" aria-controls="how" aria-selected="false" tabindex="-1">How</button>
+    <button type="button" role="tab" id="tab-examples" aria-controls="examples" aria-selected="false" tabindex="-1">Examples</button>
+    <button type="button" role="tab" id="tab-apply" aria-controls="apply" aria-selected="false" tabindex="-1">Apply</button>
+  </div>
+
+  <!-- WHY TAB -->
+  <section id="why" role="tabpanel" aria-labelledby="tab-why" tabindex="0">
+    <h2>What is upstream/downstream documentation?</h2>
+    <p>
+      Many enterprise software products are built on top of an open-source project.
+      The enterprise vendor forks or adapts the upstream open-source documentation to create a
+      downstream documentation set targeted at enterprise users.
+      This site uses <strong>Skupper</strong> (open source) and <strong>Red Hat Service Interconnect (RHSI)</strong>
+      (the enterprise product) as a worked example throughout — but the cross-check methodology
+      described here applies to any upstream/downstream doc pair.
+    </p>
+    <p>
+      In the Skupper/RHSI case, Skupper maintains documentation in Markdown on GitHub.
+      Red Hat writers port selected topics to DITA XML and publish them as part of the
+      RHSI product documentation. Not every upstream topic is ported — some are excluded
+      by deliberate policy, some are auto-generated, and some are simply not yet ported.
+    </p>
+
+    <h2>Why do documentation gaps occur?</h2>
+    <p>
+      Gaps between upstream and downstream documentation accumulate for three common reasons:
+    </p>
+    <ul>
+      <li>
+        <strong>Cadence mismatch.</strong>
+        Upstream projects move fast. New features, revised tutorials, and updated CLI references
+        land in the upstream docs weekly. Downstream porting happens on a release cycle —
+        often quarterly — so the upstream always leads.
+      </li>
+      <li>
+        <strong>Informal exclusion decisions.</strong>
+        Writers decide not to port certain topics (contributor guides, auto-generated CLI
+        references, upstream-only tutorials) but rarely document those decisions.
+        Six months later, no one remembers whether the missing topic is intentionally excluded
+        or just overlooked.
+      </li>
+      <li>
+        <strong>No structured audit process.</strong>
+        Without a framework for comparing upstream and downstream, the gap grows silently.
+        Individual writers notice problems in their own areas but there is no cross-team
+        view of the full alignment state.
+      </li>
+    </ul>
+
+    <h2>What breaks when gaps are not caught?</h2>
+    <p>
+      Undocumented or misaligned topics create real problems for users:
+    </p>
+    <ul>
+      <li>
+        Users of the enterprise product discover that a feature covered in the upstream docs
+        has no equivalent in the product docs, leaving them to search forums and issue trackers.
+      </li>
+      <li>
+        Users migrating from the open-source project to the enterprise product find no
+        migration guide in the product docs, even though the upstream project documents
+        the differences.
+      </li>
+      <li>
+        Topics that <em>are</em> ported drift out of sync as the upstream evolves:
+        outdated command syntax, missing sections, stale version references.
+        These silent quality regressions erode user trust in the docs.
+      </li>
+      <li>
+        Exclusion decisions made years ago remain undocumented. When a new writer joins
+        and discovers a missing topic, they cannot tell whether to port it or leave it —
+        and there is no written rationale to consult.
+      </li>
+    </ul>
+    <p>
+      The cross-check methodology in this site gives teams a structured way to surface,
+      classify, and address these gaps before they reach users.
+    </p>
+  </section>
+
+  <!-- HOW TAB -->
+  <section id="how" role="tabpanel" aria-labelledby="tab-how" tabindex="0" hidden>
+    <h2>The four TopicRelation states</h2>
+    <p>
+      Every upstream topic can be in exactly one of four states relative to the downstream
+      documentation. The word <em>gap</em> is reserved for the third state; it does not
+      mean "quality issue" (see Findings, below).
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">State</th>
+          <th scope="col">Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="badge badge-matched">matched</span></td>
+          <td>An upstream topic has a downstream equivalent. The pair has been cross-checked.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-excluded">excluded&#8209;downstream</span></td>
+          <td>An upstream topic is deliberately not ported to downstream. An ExclusionPolicy explains why.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-gap">gap</span></td>
+          <td>An upstream topic exists with no downstream equivalent and no ExclusionPolicy covers it.</td>
+        </tr>
+        <tr>
+          <td><span class="badge badge-downstream">downstream&#8209;only</span></td>
+          <td>A downstream topic has no upstream equivalent. May be an intentional product-specific addition, or an orphan.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>The six CheckGroups</h2>
+    <p>
+      For <em>matched</em> topic pairs, the cross-check examines six dimensions of quality.
+      Each dimension is a CheckGroup. A single matched pair may have zero, one, or several
+      Findings across any combination of CheckGroups.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">CheckGroup</th>
+          <th scope="col">What it covers</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td><strong>Navigation integrity</strong></td>
+          <td>
+            Does the upstream topic appear in the downstream navigation map?
+            Is the table-of-contents order and depth consistent?
+          </td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td><strong>Content completeness</strong></td>
+          <td>
+            Are all paragraphs, steps, lists, tables, code blocks, notes, and short
+            descriptions present in the downstream topic?
+          </td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td><strong>Structural integrity</strong></td>
+          <td>
+            Are lists the correct type (ordered/unordered)? Do tables have all rows and columns?
+            Are admonitions preserved as admonitions, not flattened into paragraphs?
+          </td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td><strong>Links and cross-references</strong></td>
+          <td>
+            Do internal links resolve to topics that exist? Are external URLs current and accurate?
+          </td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td><strong>Conversion artifacts</strong></td>
+          <td>
+            No stray Markdown syntax in DITA output. Formatting (monospace, bold, italic) intact.
+            No doubled spaces from line-wrap differences.
+          </td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td><strong>Technical accuracy</strong></td>
+          <td>
+            Product names, version references, commands, and API names match the current release.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>ExclusionPolicies</h2>
+    <p>
+      An ExclusionPolicy is a standing decision to leave a category of upstream topics out of
+      the downstream documentation. Policies are expressed as path patterns
+      (for example, <code>contributing/</code> or <code>refdog/</code>) with a written reason.
+      Any upstream topic covered by a policy gets the <em>excluded-downstream</em> state rather
+      than <em>gap</em>, making the exclusion intentional and traceable.
+    </p>
+    <p>
+      Downstream-only topics may also carry a policy ID when the downstream addition was
+      a deliberate product-specific extension (for example, a support matrix or
+      enterprise-only configuration guide).
+    </p>
+  </section>
+
+  <!-- EXAMPLES TAB (rendered by browser.js + charts.js) -->
+  <section id="examples" role="tabpanel" aria-labelledby="tab-examples" tabindex="0" hidden>
+    <noscript>
+      <p>JavaScript is required to view the interactive Examples tab.</p>
+    </noscript>
+    <div class="chart-row">
+      <div class="chart-block chart-block--doughnut">
+        <h2 class="chart-heading">Topic states</h2>
+        <div class="chart-canvas-wrap">
+          <canvas id="usd-state-chart" aria-label="Doughnut chart of topic relation states" role="img"></canvas>
+        </div>
+      </div>
+      <div class="chart-block chart-block--bar">
+        <h2 class="chart-heading">Findings by CheckGroup</h2>
+        <div class="chart-canvas-wrap chart-canvas-wrap--bar">
+          <canvas id="usd-group-chart" aria-label="Stacked bar chart of findings by CheckGroup and severity" role="img"></canvas>
+        </div>
+      </div>
+    </div>
+    <div id="usd-chart-legend" class="chart-legend-row"></div>
+    <div class="chart-severity-legend" aria-label="Severity colour key">
+      <span class="sev-key sev-key--major">major</span>
+      <span class="sev-key sev-key--minor">minor</span>
+      <span class="sev-key sev-key--info">info</span>
+    </div>
+  </section>
+
+  <!-- APPLY TAB -->
+  <section id="apply" role="tabpanel" aria-labelledby="tab-apply" tabindex="0" hidden>
+    <h2>Cross-Check Checklist</h2>
+    <p>
+      Print this page (or save as PDF) to use as a working checklist when performing an
+      upstream/downstream documentation cross-check on your own content.
+      Work through each CheckGroup for every <em>matched</em> topic pair in your review set.
+    </p>
+
+    <div class="checklist-section">
+      <h2>1. Navigation integrity</h2>
+      <ul>
+        <li>Check that the downstream topic appears in the downstream navigation map (ditamap or TOC).</li>
+        <li>Check that the topic's depth in the downstream navigation matches its depth in the upstream navigation.</li>
+        <li>Check that the topic's position relative to its siblings is consistent with the upstream ordering.</li>
+        <li>Check that the topic's title in the navigation map matches the title in the topic file itself.</li>
+        <li>Check that any sub-topics (children) present in the upstream navigation are also present in the downstream navigation.</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>2. Content completeness</h2>
+      <ul>
+        <li>Check that every section or major heading in the upstream topic has a corresponding section in the downstream topic.</li>
+        <li>Check that every paragraph present in the upstream is present in the downstream (no silent omissions).</li>
+        <li>Check that all ordered or unordered lists, including nested lists, are present and complete.</li>
+        <li>Check that all tables (including all rows and columns) are present in the downstream topic.</li>
+        <li>Check that all code blocks and command examples from the upstream are present in the downstream.</li>
+        <li>Check that all admonitions (notes, warnings, tips, important) are present and correctly classified.</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>3. Structural integrity</h2>
+      <ul>
+        <li>Check that lists that are ordered in the upstream are also ordered (not unordered) in the downstream.</li>
+        <li>Check that all table rows and columns from the upstream are present and correctly positioned in the downstream.</li>
+        <li>Check that admonitions are marked up as admonitions (not flattened into plain paragraphs).</li>
+        <li>Check that any nested structures (lists within lists, tables within steps) are correctly preserved.</li>
+        <li>Check that short descriptions (<code>&lt;shortdesc&gt;</code> in DITA, introductory paragraph in Markdown) accurately reflect the topic content.</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>4. Links and cross-references</h2>
+      <ul>
+        <li>Check that all internal cross-references resolve to topics that exist in the downstream doc set.</li>
+        <li>Check that cross-references that pointed to upstream-only topics have been either removed or redirected to an equivalent downstream topic.</li>
+        <li>Check that all external URLs are current and return a valid page.</li>
+        <li>Check that link text accurately describes the destination (no "click here" or bare URLs).</li>
+        <li>Check that any related-links or See Also sections are relevant to the downstream audience.</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>5. Conversion artifacts</h2>
+      <ul>
+        <li>Check that no Markdown syntax (backtick fences, asterisks, underscores, brackets) appears as literal text in the downstream output.</li>
+        <li>Check that inline formatting (monospace code, bold, italic) is preserved correctly in the downstream markup.</li>
+        <li>Check that no doubled spaces or extra blank lines from line-wrap conversion appear in rendered output.</li>
+        <li>Check that special characters and entities are correctly encoded in the downstream XML.</li>
+        <li>Check that image alt text, captions, and figure references survived the conversion intact.</li>
+      </ul>
+    </div>
+
+    <div class="checklist-section">
+      <h2>6. Technical accuracy</h2>
+      <ul>
+        <li>Check that all product names use the correct downstream product name and branding (not the upstream project name).</li>
+        <li>Check that version numbers, release names, and version-specific feature callouts match the target release.</li>
+        <li>Check that all CLI commands, flags, and arguments are correct for the downstream product's version.</li>
+        <li>Check that API names, resource kinds, and field names match the current downstream product API.</li>
+        <li>Check that any platform, runtime, or infrastructure references match what the downstream product supports.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>An independent educational tool. Not an official Red Hat product. Product names are trademarks of their respective owners.</p>
+  </footer>
+
+  <script src="data/generated/topic-relations.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/browser.js"></script>
+</body>
+</html>

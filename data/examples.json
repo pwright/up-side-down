@@ -1,0 +1,164 @@
+{
+  "topicRelations": [
+    {
+      "id": "tr-ex-001",
+      "state": "matched",
+      "upstreamPath": "getting-started/overview.md",
+      "downstreamPath": "content/concepts/overview/overview.dita",
+      "title": "Product Overview",
+      "description": "Introduces the product, its architecture, and core use cases. Covers the control plane, data plane, and site model.",
+      "isReal": false
+    },
+    {
+      "id": "tr-ex-002",
+      "state": "matched",
+      "upstreamPath": "getting-started/quickstart.md",
+      "downstreamPath": "content/getting-started/quickstart/quickstart.dita",
+      "title": "Quickstart",
+      "description": "Step-by-step guide to creating a first site, linking a second site, and deploying a sample application.",
+      "isReal": false
+    },
+    {
+      "id": "tr-ex-003",
+      "state": "gap",
+      "upstreamPath": "cli-reference/skupper-link-create.md",
+      "title": "CLI: skupper link create",
+      "description": "Reference page for the skupper link create command, covering all flags, options, and examples.",
+      "reason": "CLI reference is auto-generated from the binary in the downstream build; a hand-ported DITA version would immediately go stale.",
+      "isReal": false
+    },
+    {
+      "id": "tr-ex-004",
+      "state": "gap",
+      "upstreamPath": "advanced/multi-network-policies.md",
+      "title": "Multi-Network Policies",
+      "description": "Explains network policy configuration when sites span multiple Kubernetes namespaces or clusters.",
+      "reason": "No downstream equivalent exists. The feature shipped upstream six months ago and has not yet been ported.",
+      "isReal": false
+    },
+    {
+      "id": "tr-ex-005",
+      "state": "excluded-downstream",
+      "upstreamPath": "contributing/development-setup.md",
+      "title": "Development Setup",
+      "description": "Instructions for contributors setting up a local development environment to build and test the upstream project from source.",
+      "reason": "Contributor guide for the open-source project is out of scope for the downstream enterprise product documentation.",
+      "policyId": "ep-ex-001",
+      "isReal": false
+    },
+    {
+      "id": "tr-ex-006",
+      "state": "downstream-only",
+      "downstreamPath": "content/support/support-matrix/support-matrix.dita",
+      "title": "Support Matrix",
+      "description": "Lists supported platform versions, container runtimes, and Kubernetes distributions for the enterprise product.",
+      "isReal": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "f-ex-001",
+      "topicRelationId": "tr-ex-001",
+      "checkGroup": "Content completeness",
+      "severity": "major",
+      "description": "The upstream overview contains a 'Site model' section with a diagram and three paragraphs explaining sites, links, and services. The downstream topic ends after the architecture paragraph; the site model section is entirely absent.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-002",
+      "topicRelationId": "tr-ex-001",
+      "checkGroup": "Navigation integrity",
+      "severity": "minor",
+      "description": "The upstream topic appears under 'Getting started' at depth 2. The downstream equivalent is nested under 'Concepts > Overview' at depth 3, which changes the navigational weight of the topic.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-003",
+      "topicRelationId": "tr-ex-001",
+      "checkGroup": "Technical accuracy",
+      "severity": "major",
+      "description": "The upstream topic references version 1.5 features. The downstream topic still references version 1.3 command syntax for 'skupper init', which changed in 1.4.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-004",
+      "topicRelationId": "tr-ex-002",
+      "checkGroup": "Structural integrity",
+      "severity": "minor",
+      "description": "Step 3 in the upstream quickstart is an ordered list of five sub-steps. In the downstream DITA, these sub-steps are rendered as an unordered list, losing the implied sequence.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-005",
+      "topicRelationId": "tr-ex-002",
+      "checkGroup": "Links and cross-references",
+      "severity": "major",
+      "description": "The upstream quickstart links to 'skupper-link-create.md' in the CLI reference. The downstream equivalent links to a topic path that no longer exists after a 2023 reorganization.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-006",
+      "topicRelationId": "tr-ex-002",
+      "checkGroup": "Conversion artifacts",
+      "severity": "info",
+      "description": "Three code blocks in the downstream DITA contain trailing backtick sequences (` ``` `) that are Markdown fence artifacts not removed during conversion.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-007",
+      "topicRelationId": "tr-ex-002",
+      "checkGroup": "Content completeness",
+      "severity": "minor",
+      "description": "The upstream quickstart includes a 'What's next' section with links to three follow-on tasks. The downstream topic ends abruptly with no equivalent section.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-008",
+      "topicRelationId": "tr-ex-002",
+      "checkGroup": "Structural integrity",
+      "severity": "info",
+      "description": "An upstream NOTE admonition about firewall requirements is rendered as a plain paragraph in the downstream DITA, losing its visual prominence.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-009",
+      "topicRelationId": "tr-ex-001",
+      "checkGroup": "Links and cross-references",
+      "severity": "info",
+      "description": "The upstream overview links to the upstream GitHub repository for source examples. The downstream version retains the same upstream GitHub URL rather than linking to the downstream product docs.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-010",
+      "topicRelationId": "tr-ex-002",
+      "checkGroup": "Technical accuracy",
+      "severity": "major",
+      "description": "The namespace used in the quickstart example ('skupper-namespace') differs between upstream (default) and downstream (product-specific). The downstream example still uses the upstream default, which conflicts with the product's deployment guide.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-011",
+      "topicRelationId": "tr-ex-001",
+      "checkGroup": "Conversion artifacts",
+      "severity": "minor",
+      "description": "Two product names appear in bold inline in the upstream source (`**Red Hat Service Interconnect**`). In the downstream DITA they appear as plain text, losing the emphasis that signals a product name.",
+      "isReal": false
+    },
+    {
+      "id": "f-ex-012",
+      "topicRelationId": "tr-ex-002",
+      "checkGroup": "Navigation integrity",
+      "severity": "info",
+      "description": "The upstream quickstart is listed in the upstream site's main navigation. The downstream equivalent is not referenced from the downstream product's main navigation map, making it accessible only via search.",
+      "isReal": false
+    }
+  ],
+  "exclusionPolicies": [
+    {
+      "id": "ep-ex-001",
+      "pathPattern": "contributing/",
+      "direction": "excluded-downstream",
+      "reason": "Contributor guides for the upstream open-source project are out of scope for the downstream enterprise product documentation."
+    }
+  ]
+}

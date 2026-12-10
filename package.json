@@ -1,0 +1,10 @@
+{
+  "name": "up-side-down",
+  "version": "0.1.0",
+  "scripts": {
+    "test": "node --test tests/data.test.js",
+    "lint": "node scripts/lint.js",
+    "build:data": "node scripts/build-data.js",
+    "gate": "npm run lint && npm test && npm run build:data && git diff --exit-code -- data/generated"
+  }
+}
